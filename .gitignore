@@ -1,9 +1,39 @@
+# Python and packaging
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
 .build/
+build/
 dist/
 *.spec
+.pytest_cache/
+.coverage
+
+# Live sessions and local deployment state
 deployment.json
-evidence/panel/*
-evidence/packaging/*
-evidence/ec/stage*/
+deployment.json.tmp
+evidence/*
+!evidence/README.md
+!evidence/ec/
+evidence/ec/*
+!evidence/ec/README.md
+*.log
+*.dmp
+
+# Private inputs and local bundles
+.env*
+*.pem
+*.key
+*.pfx
+*.rom
+*.bin
+*.efi
+*.cap
+*.zip
+*.7z
+*.exe
+*.dll
+*.sys
+!drivers/inpoutx64.sys
+/archives/
+/reference/

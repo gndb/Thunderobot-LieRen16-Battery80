@@ -14,7 +14,11 @@
 | 公共源码UI | 模拟数据预览，原生DPI；截图来自原项目模拟验证 | 新部署路径上的真实硬件控制 |
 | GitHub Actions | [首次发布工作流成功](https://github.com/gndb/Thunderobot-LieRen16-Battery80/actions/runs/37373425292)：65文件/33链接校验、70项纯模拟测试通过 | 不含硬件控制或实机验收 |
 
-公共模拟与打包验证结果在 [RELEASE_VALIDATION.json](../RELEASE_VALIDATION.json)，文件校验用 [SHA256SUMS.txt](../SHA256SUMS.txt)。公开数据 [HOLDING_SAMPLES.json](HOLDING_SAMPLES.json) 只选保必要字段，不含路径、设备序列号及原始日志。
+公共模拟与打包验证结果在 [RELEASE_VALIDATION.json](../RELEASE_VALIDATION.json)，文件校验用 [SHA256SUMS.txt](../SHA256SUMS.txt)。公开数据 [HOLDING_SAMPLES.json](HOLDING_SAMPLES.json) 只保留必要字段，不含路径、设备序列号及原始日志。
+
+## 当前源码与历史附件
+
+[GitHub Actions](https://github.com/gndb/Thunderobot-LieRen16-Battery80/actions/workflows/tests.yml) 展示各次提交的源码检查和模拟测试。源码目录中的 [RELEASE_VALIDATION.json](../RELEASE_VALIDATION.json) 保留 0.2.1 发布时的环境与结果。新增的构建和审计测试只验证软件流程，不会改变历史实测结果。自行构建的程序需独立验证。[下载与校验](PUBLICATION.md)
 
 ## 后续原机保存采样（2026-10-05）
 

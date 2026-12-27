@@ -1,18 +1,25 @@
-# 雷神猎刃16 / THUNDEROBOT LieRen 16 Battery80 v0.2.1
+# Battery80 v0.2.1 · 雷神猎刃 16 / THUNDEROBOT LieRen 16
 
+**[下载 Windows x64 便携版（12.3 MiB）](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/Battery80-NLYA-v0.2.1-Windows-x64.zip)** · [SHA-256](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/SHA256SUMS.txt) · [English](https://github.com/gndb/Thunderobot-LieRen16-Battery80/blob/main/README.en.md)
 
-新外观同步到独立exe：黑金配色、切角卡片、电量圆环、80%刻度、功率/容量/供电显示和诊断详情。控制协议、读回、身份白名单、签名/哈希、故障锁和监督恢复不变。
+这是预发布版。仅支持 `THUNDEROBOT / NLYA`、BIOS `TP181`、EC `IT5570 rev07 / C009A0`。请先对照[实测机型](docs/TESTED_MODEL.md)。
 
-- 运行附件：Battery80-NLYA-v0.2.1-Windows-x64.zip，完整解压后双击BatteryPanel.exe，保留_internal与drivers。
-- 源码附件：Battery80-NLYA-v0.2.1-Source.zip，解压后目录内容用于GitHub仓库。
-- 两个附件的校验值见SHA256SUMS.txt。
+**使用前请注意**
 
-免 Python/PowerShell7 安装和 ROM 导入。首次确认部署与临时签名驱动，真实打开需 UAC。面板启动先读状态，手动开启 80%。仅支持 THUNDEROBOT NLYA / TP181 / IT5570 rev07 / C009A0。高于 80% 可能主动放电。正常关闭不发送取消命令，原机后续实测拔插电源会清除策略。[当前使用限制](docs/PROJECT_STATUS.md)
+- 高于 80% 时，原厂策略可能主动放电，插着电也可能出现电池供电和性能下降。
+- 正常关窗不会主动取消维护。原机已复现拔插电源后策略清除。重新接电、唤醒或重启后请打开面板检查，确认已关闭且无故障时再手动开启。程序退出后不在后台运行。
+- 要恢复正常充电，请在原目录打开面板，点 **取消维护** 并确认 EC 回读已关闭。[使用与恢复](docs/USAGE.md) · [故障处理](docs/TROUBLESHOOTING.md)
 
-升级建议完整解压到新目录，保留并先审查旧部署日志。新版本不继承旧目录绑定，不自动重绑、搬移故障日志或取消策略；不得借新目录绕过未解决的硬件故障。原本机生产程序不被发布包覆盖。
+## 安装与启动
 
-软件测试、独立运行包自检与模拟UI验证见 [RELEASE_VALIDATION.json](RELEASE_VALIDATION.json)。本次不读取真实电池、不加载驱动或发送EC控制。完整充电、30分钟保持、睡眠/重启仍需独立验收。内置分析记录不是运行固件全哈希证明；原创开源许可证待指定。
+完整解压 `Battery80-NLYA-v0.2.1-Windows-x64.zip`，保留 `_internal` 和 `drivers`，双击 `BatteryPanel.exe`。无需另装 Python、PowerShell 7 或导入 ROM。可以先点 **查看模拟演示**。
 
-## 项目命名与实测参考更新
+真实面板需确认部署目录与临时签名驱动登记，通过 UAC 后先读状态，手动点 **开启 80% 维护** 才启用。应用 EXE 本身未签名。升级前保留并检查旧部署记录，勿绕过故障锁。[部署说明](docs/DEPLOYMENT.md)
 
-仓库改名为Thunderobot-LieRen16-Battery80，加入[实测型号](docs/TESTED_MODEL.md)与脱敏采样。运行附件仍为原0.2.1字节/哈希/文件名；本次只更新文档和仓库信息，没有新硬件调用。Release源码附件是原发布快照，最新文档见main分支。
+## 版本与验证范围
+
+v0.2.1 更新了黑金面板、电量圆环、80% 刻度和诊断详情。控制协议、身份白名单、签名和哈希校验、故障锁与监督恢复逻辑沿用原设计。
+
+发布包通过离线自检与模拟启动。原机曾完成设置、回读、取消和短时保持观察。新部署实机控制、完整充电周期、连续 30 分钟保持和睡眠、重启保持仍待验证。[验证矩阵](docs/VALIDATION.md) · [项目进展](docs/PROJECT_STATUS.md)
+
+`Battery80-NLYA-v0.2.1-Source.zip` 是发布时的源码快照。最新文档与构建工具见 [main 分支](https://github.com/gndb/Thunderobot-LieRen16-Battery80)。后续说明修订沿用原始附件和校验值。

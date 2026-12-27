@@ -1,21 +1,21 @@
-# 上传GitHub
+# 维护现有 GitHub 仓库
 
-1. 创建仓库，上传源码ZIP解压后battery80-nlya-source目录内的全部文件。不要上传本机battery或releases整个目录，不上传制作缓存、验证原日志和私人材料。
-2. 仓库主页显示README；Actions只运行模拟测试，不访问硬件。首次发布云端70项模拟测试及源码校验已通过；后续提交另看Actions。
-3. 新建Release，tag建议v0.2.1，标记Pre-release，标题“雷神猎刃16 / THUNDEROBOT LieRen 16 Battery80 Windows x64 便携运行版”。
-4. 附件上传Battery80-NLYA-v0.2.1-Windows-x64.zip与对应SHA256SUMS。别人下载附件完整解压，双击exe。不要单发exe。
-5. 发布说明引用 CHANGELOG 与[项目状态](PROJECT_STATUS.md)，写明首次免导入、固定身份、高于 80% 可能主动放电，以及正常关闭不取消和拔插后保持失败的区别。分别记录源码模拟、已发布附件和实机验收范围。
+[仓库主页](https://github.com/gndb/Thunderobot-LieRen16-Battery80) · [提交检查](https://github.com/gndb/Thunderobot-LieRen16-Battery80/actions/workflows/tests.yml) · [开发流程](DEVELOPMENT.md) · [已发布附件](PUBLICATION.md)
 
-原厂固件、OEM更新包不能跟随公开；本包驱动使用独立许可且保持原签名。原创源码授权待指定，公开托管不自动授予开源许可。
+## 日常维护
 
-## 本次交付目录
+1. 从最新 `main` 的独立检出开始。只带入选定的公开文件，审查新增和删除的路径。不要复制整份本机研究项目。
+2. 修改说明、测试或源码后，按[开发流程](DEVELOPMENT.md)审计内容、刷新源码清单、复核差异并运行测试。运行包附带的文档或许可列表发生变化时，同步检查 `scripts/build_runtime.py` 中的 `SUPPORT_FILES` 和离线链接。
+3. 只提交审核过的路径和对应源码清单。查看 GitHub Actions 中同一提交的结果，检查主页、下载链接和预发布提示。仅更新文档和维护工具时，保留原标签、二进制和附件校验值。
 
-本机最新准备目录名为github-ready-20261005-r3。repository目录内文件用于仓库主页；release-assets目录内ZIP与SHA清单用于Release附件。该准备目录自己的总说明和制作验证不是运行程序。
+## 发布新版本时
 
-在GitHub创建仓库后上传repository的内容（包括.github），再创建v0.2.1预发布，复制RELEASE_NOTES内容。不要只上传源码ZIP而期待显示源码主页，也不要把源码ZIP当运行包。v0.2.1已公开发布；本轮更新中英文项目名和实测参考文档，附件仍为原始0.2.1文件。
+- [ ] 明确版本、打包修订与对应提交。核对 `VERSION`、运行模块版本、`PACKAGING_REVISION`、变更记录、首页与发布说明。已有的 `v0.2.1` 标签和 ZIP 留作历史对照。
+- [ ] 在干净检出中构建。检查驱动、策略文件和许可。运行包必须保留完整目录结构。制作源码包时，从经过验证的提交导出公开文件，排除 Git 元数据与本机生成物。
+- [ ] 从候选 ZIP 独立解压验证清单和模拟入口，记录所用环境与退出码。使用过的测试副本可能包含绝对路径和日志，不得重新打包。
+- [ ] 分开记录软件测试、原机命令回读、真实充电与跨电源事件。缺少新包实机验收时保留预发布标记。不得复制旧版 `RELEASE_VALIDATION.json` 作为新版本结论。
+- [ ] 对最终两个 ZIP 分别计算 SHA-256，生成独立的附件清单。检查压缩包内部没有固件、OEM 安装包、调试输出、私人路径、凭据、绑定和会话记录。
+- [ ] 为新提交使用新标签。上传运行 ZIP、源码 ZIP 和两份 ZIP 对应的 `SHA256SUMS.txt`。发布说明里的文档链接使用完整 GitHub 地址。
+- [ ] 发布后逐一核对附件文件名、大小、哈希和下载入口，更新中英文首页、[校验说明](PUBLICATION.md)及[变更记录](../CHANGELOG.md)。
 
-## 当前公开地址
-
-[雷神猎刃16 / THUNDEROBOT LieRen 16 Battery80](https://github.com/gndb/Thunderobot-LieRen16-Battery80) · [运行附件](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1) · [实测参考](TESTED_MODEL.md)。
-
-文档修订目录为github-docs-20261005-lieren16/repository。历史r3源码ZIP与运行ZIP保持原字节和文件名，不把文档变更冒充新exe版本。最新文档使用main分支；Release源码附件对应原0.2.1发布快照。
+如下载文件与记录不符，暂停分发并保留原始证据，先确定差异来源。不要通过刷新校验值来掩盖差异。

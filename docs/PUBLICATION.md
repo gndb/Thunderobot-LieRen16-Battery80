@@ -1,11 +1,37 @@
-# 0.2.1 发布内容
+# 下载和校验 v0.2.1 预发布版
 
-源码包：便携入口、适配模块、模拟测试、中英文与研究文档、分析记录、原签名驱动和许可、构建脚本与锁定依赖。运行包：exe、_internal依赖、驱动、许可、使用与恢复文档。无ROM/EC字节、OEM安装器、原系统/会话日志、私人路径、凭据或Git历史。
+[GitHub Release](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1) · [使用说明](USAGE.md) · [维护者发布流程](GITHUB_UPLOAD.md)
 
-原项目生产文件保留原位。发布副本变更仅为路径部署绑定、内置分析记录、Windows自带PowerShell与冻结exe子进程启动；原协议、控制/恢复与驱动生命周期逻辑未改变。
+| 想做什么 | 选择哪一份 |
+| --- | --- |
+| 在 Windows x64 上使用面板 | [Battery80-NLYA-v0.2.1-Windows-x64.zip](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/Battery80-NLYA-v0.2.1-Windows-x64.zip)，12,933,486 字节 |
+| 查看发布当时的源码 | [Battery80-NLYA-v0.2.1-Source.zip](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/Battery80-NLYA-v0.2.1-Source.zip)，293,347 字节 |
+| 查看最新说明、源码和测试 | [main 分支](https://github.com/gndb/Thunderobot-LieRen16-Battery80/tree/main)，与旧版附件可能有差异 |
+| 校验两个发布 ZIP | [Release 附件 SHA256SUMS.txt](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/SHA256SUMS.txt) |
 
-用户已批准首次免导入。不能把替换后的分析记录称作实机固件全哈希校验。源模块里保留的历史trial/query入口不是发布操作入口，只用portable_entry.py或运行exe。
+GitHub 自动生成的 `Source code (zip)` 和 `Source code (tar.gz)` 属于标签快照，不含运行版 EXE。它们的封装和哈希也可能与手工发布的源码 ZIP 不同。
 
-本次不上传GitHub；运行ZIP作为Release附件，源码ZIP解压后的目录内容作为仓库。原创开源许可证仍待版权人指定，保留许可状态说明。InpOut、Python/Tk、PyInstaller按各自许可附带原通知。
+## 在解压前核对运行 ZIP
 
-本版更新黑金显示模块与版本绑定，重新构建exe；协议和控制/恢复逻辑不变。旧版本文档中的同exe哈希结论只适用于r2，不适用于本版。
+在下载目录打开 PowerShell。以下命令只读文件。结果应为 `True`。如果不一致，请停止使用并从上面的发布页重新取得文件。
+
+```powershell
+$file = '.\Battery80-NLYA-v0.2.1-Windows-x64.zip'
+$expected = 'c1161dc83845f66fb830088542a74398e61d1469d48abf529bd19f9738939200'
+(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $expected
+```
+
+同一份 [Release 校验文件](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/SHA256SUMS.txt) 还列出了源码附件的校验值。
+
+```text
+c1161dc83845f66fb830088542a74398e61d1469d48abf529bd19f9738939200  Battery80-NLYA-v0.2.1-Windows-x64.zip
+689bd2b37218566f0ab93c0ff89f852464e6dd3dd3413d3ec6b6808e2a2315ed  Battery80-NLYA-v0.2.1-Source.zip
+```
+
+## 三份清单各自校验什么
+
+- **Release 附件**中的 `SHA256SUMS.txt` 校验上面两个压缩包。
+- **源码根目录**的 `SHA256SUMS.txt` 校验对应源码快照的文件，排除清单自身。旧源码包应使用它自己随附的清单。
+- **运行目录**的 `SHA256SUMS.txt` 校验打包时的文件。首次部署和运行后生成的绑定与日志不在清单内。
+
+哈希相符只说明与给出的文件一致。请同时检查下载来源和[适用机型](COMPATIBILITY.md)。运行包提供原签名驱动、许可与分析记录，不包含 BIOS 或 EC 固件。应用 EXE 未签名。[许可状态](../LICENSE_STATUS.md) · [第三方组件](../THIRD_PARTY_NOTICES.md)

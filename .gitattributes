@@ -1,6 +1,11 @@
-* text=auto eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.json text eol=lf
+# The release manifest records exact bytes. Preserve historical source, policy
+# data (pinned by the app), and vendor licenses across checkout settings.
+* -text
+.gitattributes text eol=lf
+.gitignore text eol=lf
 *.yml text eol=lf
+scripts/*.py text eol=lf
+tests/*.py text eol=lf
+SHA256SUMS.txt text eol=lf
 *.png binary
+*.sys binary

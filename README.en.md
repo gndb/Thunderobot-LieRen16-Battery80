@@ -1,19 +1,35 @@
-# THUNDEROBOT LieRen 16 (雷神猎刃16 / R16) Battery80
+# THUNDEROBOT LieRen 16 Battery80
 
-[中文](README.md) · [Download Windows runtime](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1) · [Project status and known limits](docs/PROJECT_STATUS.md)
+[简体中文](README.md) · [Tested machine](docs/TESTED_MODEL.md) · [Known limits](docs/PROJECT_STATUS.md) · [Documentation](docs/PROJECT_LAYOUT.md)
 
-For **雷神猎刃16 / THUNDEROBOT LieRen 16 (system model R16)**. LieRen is the pinyin spelling of the Chinese product name, not a claim of compatibility with another international product family.
+A Windows panel for the OEM **80% battery maintenance** policy on the THUNDEROBOT LieRen 16 (雷神猎刃16 / R16). Check the embedded controller (EC) state, battery level, power source and charge rates. The app exits fully when closed normally.
 
-Tested reference: **THUNDEROBOT R16 / NLYA / TP181 / IT5570 rev07 / C009A0**, Intel Core i9-13900HX. The full SKU and GPU configuration have not been confirmed from saved evidence. The original machine has setting, read-back, cancel and close/reopen persistence evidence. Later saved snapshots show Windows 79%, EC 80%, AC connected and 0 W charging/discharging. These sparse samples do not certify a continuous 30-minute test. See [tested model](docs/TESTED_MODEL.md).
+**[Download Windows x64 · v0.2.1 pre-release · 12.3 MiB](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/Battery80-NLYA-v0.2.1-Windows-x64.zip)** · [Release page](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1) · [ZIP checksums](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/SHA256SUMS.txt)
 
-Windows x64 native 80% battery maintenance panel for **THUNDEROBOT NLYA / TP181 / IT5570 rev07 / C009A0** only.
+> [!IMPORTANT]
+> **Check the full hardware combination.** The board must report `THUNDEROBOT / NLYA`, BIOS `TP181` and EC `IT5570 rev07 / C009A0`. Matching the product name or CPU alone is insufficient.
+>
+> **Above 80%, the OEM policy can actively discharge the battery** even with AC connected. Performance may drop. If you need uninterrupted AC power, wait until the battery has naturally fallen below the target.
+>
+> **Check again after reconnecting AC.** A normal close leaves the policy alone. Unplugging and reconnecting cleared it on the reference machine. After reconnecting, waking or rebooting, reopen the panel and check the EC state. Enable it again only if disabled and no fault is present.
 
-Download the runtime ZIP from GitHub Releases, extract the entire folder, and double-click `BatteryPanel.exe`. No Python installation, PowerShell7, or ROM import is required. Keep `_internal` and `drivers` next to the exe.
+## Get started with the Chinese interface
 
-Confirm the deployment folder and temporary signed driver use, then choose Open Panel and accept UAC. Launch reads state only. Enable the policy separately. Simulation preview requires no driver. The OEM policy may actively discharge the battery above 80%. Closing the panel does not cancel an enabled policy. **Unplugging and reconnecting AC cleared the policy on the tested machine.** Reopen the panel after reconnecting power, waking, or rebooting. Check the current state before enabling 80% again. Use Cancel Maintenance to return to default charging.
+1. Extract the entire Windows ZIP to a permanent, writable folder. Keep `_internal` and `drivers` with `BatteryPanel.exe`. The GitHub **Code → Download ZIP** archive contains source only. No separate Python installation, PowerShell 7 or ROM import is required.
+2. Double-click `BatteryPanel.exe`. Choose **查看模拟演示** for a driver-free demo. For live use, confirm the folder and temporary driver registration, choose **打开真实面板** and approve UAC. The panel reads state on startup.
+3. Connect AC, select **开启 80% 维护** and check **EC 回读** for confirmation. Above 80% the app asks you to acknowledge active discharge.
+4. To restore normal charging, reopen from the same directory, select **取消维护** and confirm **维护已关闭**. If control is locked, preserve the local logs. Do not delete them or retry an uncertain operation.
 
-The embedded analysis record is provenance, not cryptographic attestation of the running EC image. Hardware identity, driver signature/hash, fixed commands, fault journals and recovery gates remain. No BIOS/EC firmware bytes are distributed.
+![Simulated view of the battery panel with EC target and power readings](assets/preview-holding.png)
 
-The packaged release has offline/simulation validation only. Prior machine-specific observations do not certify a new deployment, full charging cycles, sleep or reboot persistence. See [validation](docs/VALIDATION.md), [usage](docs/USAGE.md), [building](docs/DEVELOPMENT.md), [license status](LICENSE_STATUS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+*The screenshot shows simulated data. The close-window text describes normal exit only.*
 
-Version 0.2.1 includes the current black-and-gold panel. Charging protocol, identity checks, fault locks and recovery behavior remain unchanged. The application was rebuilt and validated offline; no new live hardware acceptance is implied. See [release notes](RELEASE_NOTES.md).
+## Evidence and limits
+
+The reference R16 (Intel Core i9-13900HX) completed enable, read-back, cancellation and a close/reopen check on the original installation. A short observation recorded stable capacity and 0 W at 80%. After a separate AC reconnection the battery resumed charging at about 93%. There is no background process to reapply the setting.
+
+The target is fixed at 80% with no independent 75% restart threshold. The portable release passed offline and simulated checks. Live control in a fresh deployment, two full charging runs, a continuous 30-minute hold, and persistence through sleep or reboot remain unverified.
+
+Live use requires administrator access for a temporary signed driver, which is cleaned up on normal exit. The application EXE itself is unsigned. No BIOS or EC firmware is distributed or flashed. The bundled analysis record cannot verify the entire running EC image.
+
+[Validation](docs/VALIDATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Report an issue](https://github.com/gndb/Thunderobot-LieRen16-Battery80/issues/new/choose) · [Build and test](docs/DEVELOPMENT.md) · [CI](https://github.com/gndb/Thunderobot-LieRen16-Battery80/actions/workflows/tests.yml) · [License status](LICENSE_STATUS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

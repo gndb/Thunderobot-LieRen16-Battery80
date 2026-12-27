@@ -1,46 +1,43 @@
-# 雷神猎刃16 · THUNDEROBOT LieRen 16 Battery80
+# 雷神猎刃 16 Battery80
 
-[English](README.en.md) · [下载 Windows 运行版](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1) · [项目进展与已知限制](docs/PROJECT_STATUS.md)
+[English](README.en.md) · [实测机型](docs/TESTED_MODEL.md) · [使用与恢复](docs/USAGE.md) · [常见问题](docs/TROUBLESHOOTING.md) · [文档导航](docs/PROJECT_LAYOUT.md)
 
-**雷神猎刃16 / THUNDEROBOT LieRen 16（系统型号 R16）**，通过原厂 EC 策略管理固定80%目标。LieRen 是“猎刃”的拼音名称，便于中英文检索；不是对其他海外商品型号的兼容承诺。
+在 Windows 上查看电池功率、供电来源和 EC 回读状态，启用或取消雷神猎刃 16（THUNDEROBOT LieRen 16 / R16）的原厂 **80% 电池维护**。程序正常退出后不在后台运行。
 
-## 已测试的参考机器
+**[下载 Windows x64 便携版 · v0.2.1 预发布 · 12.3 MiB](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/download/v0.2.1/Battery80-NLYA-v0.2.1-Windows-x64.zip)**　[发布页](https://github.com/gndb/Thunderobot-LieRen16-Battery80/releases/tag/v0.2.1)　[校验下载](docs/PUBLICATION.md)
 
-| 项目 | 实测机器 |
-|---|---|
-| 商品名（使用者提供） | 雷神猎刃16 / THUNDEROBOT LieRen 16 |
-| Windows制造商 / 系统型号 | THUNDEROBOT / R16 |
-| 主板 / BIOS | NLYA / TP181 |
-| EC芯片 / 修订 / 运行标识 | IT5570 / 07 / C009A0 |
-| CPU | Intel Core i9-13900HX |
-| 完整SKU / 显卡配置 | 未从已保存材料确认，不作推断 |
+> [!IMPORTANT]
+> **先核对主板和固件。** 仅支持 `THUNDEROBOT / NLYA`、BIOS `TP181`、EC `IT5570 rev07 / C009A0` 这一组合。仅商品名或 CPU 相同无法确认兼容。
+>
+> **高于 80% 时可能主动放电。** 即使插着电，电脑也可能转为电池供电，性能可能下降。如果需要一直由适配器供电，请先等电量自然降到目标以下。
+>
+> **重新插电后请检查。** 关窗本身不会取消维护。原机实测拔插电源后策略被清除，充电恢复。重新接电、唤醒或重启后，请打开面板核对，确认已关闭且无故障时再手动开启。
 
-原机已验证**设置80%、参数回读、取消维护、关闭面板再打开参数保持**。2026-10-05后续保存采样显示：Windows 79%、EC 80%、插电、充电0 W、放电0 W。两次采样相隔约22.5分钟，不是连续30分钟验收。详见[实测记录及兼容边界](docs/TESTED_MODEL.md)。其他猎刃16配置仍须满足完整硬件白名单，不能仅按商品名使用。
+## 第一次使用
 
-面向 **THUNDEROBOT NLYA / BIOS TP181 / IT5570 rev07 / EC C009A0** 的原厂固定80%电池维护面板。营销型号或同模具不足以证明兼容。
+1. 完整解压 `Battery80-NLYA-v0.2.1-Windows-x64.zip` 到固定的可写目录，保留 `_internal` 和 `drivers`。双击 `BatteryPanel.exe`。无需另装 Python、PowerShell 7 或导入 ROM。GitHub 的 **Code → Download ZIP** 只含源码。
+2. 想先看界面，点 **查看模拟演示**，无需驱动。操作真机前，请阅读[权限与目录绑定](docs/DEPLOYMENT.md)。确认目录和临时签名驱动登记后，点 **打开真实面板** 并通过 UAC。此时先读状态。
+3. 接好适配器，点 **开启 80% 维护**。以面板显示的 **EC 回读** 为准。高电量时会另行提示主动放电。
+4. 要恢复原厂正常充电，从同一目录重新打开，点 **取消维护**，确认回读已关闭。出现故障锁请[保留记录并排查](docs/TROUBLESHOOTING.md)。
 
-普通使用者从 GitHub Releases 下载 `Battery80-NLYA-v0.2.1-Windows-x64.zip`，完整解压后双击 `BatteryPanel.exe`。**不需要安装 Python、PowerShell7，不需要首次导入 ROM。** exe需要同目录 `_internal` 与 `drivers`，不要只复制exe。
+![黑金面板模拟演示，展示电量、EC 目标和充放电功率](assets/preview-holding.png)
 
-首次确认部署目录及临时签名驱动登记，然后点击“打开真实面板”并接受UAC。面板启动只读取状态；开启80%需要单独点击。只想看外观可选择“查看模拟演示”，不加载驱动。
+*图为 v0.2.1 模拟数据。界面中的「关闭窗口后继续保持」指正常退出不会发送取消命令。*
 
-高于 80% 时原厂策略可能主动放电，低于目标时允许充电。正常关闭窗口不会发送取消命令。**原机已复现拔插电源后策略丢失并恢复充电。** 重新接电、唤醒或重启后请打开面板读回状态，维护已关闭时可手动重开。需要恢复默认充电时，用面板“取消维护”。[验收记录](docs/VALIDATION.md)
+## 目前验证到了哪一步
 
-运行包保留实际身份、驱动签名/哈希、固定协议、故障日志与恢复检查。内置分析记录只记录逆向来源及结论，**不能证明运行EC镜像全哈希一致**。不包含BIOS/EC固件字节。
+| 范围 | 结果 |
+| --- | --- |
+| [参考机 R16 · i9-13900HX](docs/TESTED_MODEL.md) | 原机已验证设置、三次回读、取消和关窗再打开。曾在 80% 观察到约一分钟内功率为 0 W、容量稳定。 |
+| [拔插电源](docs/PROJECT_STATUS.md) | 原机维护状态从启用回到默认，约 93% 时恢复充电。程序完全退出后不会自动重设。 |
+| [v0.2.1 便携包](docs/VALIDATION.md) | 已做离线自检和模拟界面验证。新部署实机控制、两轮完整充电、连续 30 分钟保持和睡眠、重启保持仍待验证。 |
 
-本机生产版本已有设置、回读、取消与约一分钟80%保持证据，并有后续79–80%保持采样；本发布包做离线测试和模拟启动，不继承新路径实机验收。完整低电量充至80%、30分钟、两轮、睡眠/重启测试尚未完成。
+目标固定为 80%，无法单独设定 75% 回充点。程序不刷写 BIOS 或 EC。真实面板需要管理员权限，临时加载签名驱动，正常退出时清理。应用 EXE 本身未签名。
 
-- [运行与取消](docs/USAGE.md)、[部署与目录绑定](docs/DEPLOYMENT.md)
-- [兼容范围](docs/COMPATIBILITY.md)、[故障处理](docs/TROUBLESHOOTING.md)
-- [协议](docs/PROTOCOL.md)、[架构](docs/ARCHITECTURE.md)、[可复用逆向教程](docs/TUTORIAL.md)
-- [构建](docs/DEVELOPMENT.md)、[验证](docs/VALIDATION.md)、[GitHub发布](docs/GITHUB_UPLOAD.md)
-- [许可状态](LICENSE_STATUS.md)、[第三方许可](THIRD_PARTY_NOTICES.md)
+## 继续阅读
 
-源码入口 `portable_entry.py`。旧模块保留复用的协议和生命周期代码，不直接运行历史trial/query脚本。开发测试：`python -B -m unittest discover -s tests`。默认无参数只显示启动确认页。
+- **使用与排障**　[兼容条件](docs/COMPATIBILITY.md) · [状态与取消](docs/USAGE.md) · [界面预览](docs/APPEARANCE.md) · [问题反馈](https://github.com/gndb/Thunderobot-LieRen16-Battery80/issues/new/choose)
+- **研究与验证**　[控制链](docs/ARCHITECTURE.md) · [协议证据](docs/PROTOCOL.md) · [研究方法](docs/TUTORIAL.md) · [验证矩阵](docs/VALIDATION.md)
+- **开发与维护**　[构建和测试](docs/DEVELOPMENT.md) · [持续集成](https://github.com/gndb/Thunderobot-LieRen16-Battery80/actions/workflows/tests.yml) · [贡献指南](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [变更记录](CHANGELOG.md)
 
-## 0.2.1 · 黑金面板
-
-本版把本机最新的黑金外观同步到便携exe：深黑背景、金色目标/电量环、切角卡片与诊断详情。充电协议、身份/签名/哈希、故障锁和恢复逻辑保持。
-
-[项目目录](docs/PROJECT_LAYOUT.md)、[发布说明](RELEASE_NOTES.md)、[外观说明](docs/APPEARANCE.md)。GitHub Download ZIP是源码；下载Release运行附件才有exe。
-
-![黑金面板模拟预览，非实时状态](assets/preview-holding.png)
+[原创许可待指定](LICENSE_STATUS.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [发布说明](RELEASE_NOTES.md)
